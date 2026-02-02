@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Flocon Génératif Autonome - Un organisme graphique vivant en mutation permanente">
+    <title>Flocon Génératif</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.9.0/p5.min.js"></script>
+</head>
+
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Flocon Génératif</h1>
+            <p class="intention">
+                Ce flocon est un organisme graphique vivant. Il mute de manière autonome et continue.
+                Chaque instant est une variation unique d'un même code génétique visuel.
+            </p>
+        </header>
+
+        <section class="workspace">
+            <div id="sketch-container"></div>
+
+            <aside class="parameters-panel">
+                <h2>Paramètres</h2>
+
+                <div class="param-group">
+                    <h3>Structure</h3>
+                    <div class="param-row">
+                        <label>Axes de symétrie</label>
+                        <input type="range" id="param-axes" min="3" max="16" step="1">
+                        <span class="param-value" id="val-axes">6</span>
+                    </div>
+                    <div class="param-row">
+                        <label>Sous-branches</label>
+                        <input type="range" id="param-subbranches" min="1" max="6" step="1">
+                        <span class="param-value" id="val-subbranches">3</span>
+                    </div>
+                </div>
+
+                <div class="param-group">
+                    <h3>Morphologie</h3>
+                    <div class="param-row">
+                        <label>Longueur</label>
+                        <input type="range" id="param-longueur" min="50" max="200" step="1">
+                        <span class="param-value" id="val-longueur">150</span>
+                    </div>
+                    <div class="param-row">
+                        <label>Angle</label>
+                        <input type="range" id="param-angle" min="-90" max="90" step="1">
+                        <span class="param-value" id="val-angle">0°</span>
+                    </div>
+                </div>
+
+                <div class="param-group">
+                    <h3>Couleur</h3>
+                    <div class="param-row">
+                        <label>Teinte</label>
+                        <input type="range" id="param-teinte" min="0" max="360" step="1">
+                        <span class="param-value" id="val-teinte">220</span>
+                    </div>
+                    <div class="param-row">
+                        <label>Saturation</label>
+                        <input type="range" id="param-saturation" min="20" max="100" step="1">
+                        <span class="param-value" id="val-saturation">60</span>
+                    </div>
+                </div>
+
+                <div class="param-group">
+                    <h3>Animation</h3>
+                    <div class="param-row">
+                        <label>Vitesse</label>
+                        <input type="range" id="speed-slider" min="0" max="100" value="50">
+                        <span class="param-value" id="val-speed">1.0x</span>
+                    </div>
+                    <div class="param-row">
+                        <label>Rotation</label>
+                        <input type="range" id="param-rotation" min="0" max="100" step="1">
+                        <span class="param-value" id="val-rotation">0°</span>
+                    </div>
+                </div>
+
+                <div class="param-actions">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="param-auto" checked>
+                        <span>Mode automatique</span>
+                    </label>
+                    <div class="buttons-row">
+                        <button id="store-btn" class="action-button">Stocker</button>
+                        <button id="generate-btn" class="action-button">Générer nouveau</button>
+                    </div>
+                </div>
+            </aside>
+        </section>
+
+        <section class="library-section" id="library-section">
+            <h2>Bibliothèque</h2>
+            <p class="library-empty" id="library-empty">Aucun flocon capturé pour le moment.</p>
+            <div class="library-grid" id="library-grid"></div>
+        </section>
+
+        <section class="description">
+            <h2>Règles du système</h2>
+            <ul class="rules">
+                <li><strong>Symétrie radiale</strong> — Duplication d'une branche unique autour du centre.</li>
+                <li><strong>Structure récursive</strong> — Chaque branche peut contenir des sous-branches fractales.
+                </li>
+                <li><strong>Mutations autonomes</strong> — Structure, angles et couleurs évoluent dans le temps.</li>
+            </ul>
+        </section>
+    </main>
+
+    <script src="sketch.js"></script>
+</body>
+
+</html>
